@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zirui “Jerry” Yin</title>
+  <meta name="description" content="Hey, I’m Jerry! I’m an engineer at heart.">
+  <meta property="og:title" content="Zirui “Jerry” Yin">
+  <meta property="og:description" content="Hey, I’m Jerry! I’m an engineer at heart.">
+  <meta property="og:image" content="https://ziruiyin.github.io/images/jerry-yin.jpg">
+  <meta property="og:url" content="https://ziruiyin.github.io/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <nav class="tabs" aria-label="Pages">
+        <a class="tab" href="#about">About me</a>
+        <a class="tab" href="#publications">Publications</a>
+        <a class="tab" href="#more">More about me</a>
+      </nav>
+    </header>
+    <main class="sheet">
+
+      <section class="view" id="about">
+        <div class="intro">
+          <figure class="photo"><img src="images/jerry-yin.jpg" width="900" height="900" alt="Jerry Yin in front of a turquoise mountain lake"></figure>
+          <div class="intro-text">
+            <h1>Zirui “Jerry” Yin</h1>
+            <p>Hey, I’m Jerry! I’m an engineer at heart. I spend a lot of time thinking about where the world is headed, how we collectively shape that trajectory, and what part I’d like to play in it. Much of that curiosity finds its way into the projects I pursue and the tools I build. I’m particularly drawn to the idea of giving people greater agency over how they spend their time and the means to realize their ambitions.</p>
+            <p>I’m currently finishing my M.S. in Computer Science at Stanford, with an expected graduation in April 2027. At Duke (Class of 2025), I earned a B.S. in Computer Science with Highest Distinction and a B.A. in Music. I also minored in Statistics and earned an additional distinction for my thesis.</p>
+            <p>I was born and raised in Shanghai.</p>
+          </div>
+        </div>
+
+        <div class="bench">
+          <h2>Check out my work</h2>
+          <div class="bench-grid">
+          <div class="col col-project" data-side="project">
+            <h3 class="col-title">Projects</h3>
+            <article class="card">
+              <span class="wire" aria-hidden="true"></span>
+              <span class="lamp" aria-hidden="true"></span>
+              <h4>
+                <button class="card-head" type="button" aria-expanded="false" aria-controls="contrapunctus">
+                  <span class="card-title">Contrapunctus</span>
+                  <span class="card-toggle" aria-hidden="true"></span>
+                  <span class="card-summary">A shared medium for humans and coding agents to define, understand, and verify software behavior.</span>
+                </button>
+              </h4>
+              <div class="card-body" id="contrapunctus">
+                <div class="card-body-inner">
+                  <p>As coding agents take on more of software development, two challenges become increasingly apparent. Software requirements are often ambiguous and intertwined, which makes them difficult to articulate through a conversation alone. Even when those requirements are clear, understanding how an implementation fulfills them through natural language response efficiently and verifying that it does so remain a problem.</p>
+                  <p>Contrapunctus explores a shared representation of software that decomposes features into explicit, verifiable promises and uses graph-based abstractions to explain how those promises are realized in code. It aims to let humans and agents reason about the same software at different levels of abstraction.</p>
+                </div>
+              </div>
+            </article>
+            <article class="card">
+              <span class="wire" aria-hidden="true"></span>
+              <span class="lamp" aria-hidden="true"></span>
+              <h4>
+                <button class="card-head" type="button" aria-expanded="false" aria-controls="vivaldi">
+                  <span class="card-title">Vivaldi</span>
+                  <span class="card-toggle" aria-hidden="true"></span>
+                  <span class="card-summary">A multi-agent framework for investigating the root causes of production issues.</span>
+                </button>
+              </h4>
+              <div class="card-body" id="vivaldi">
+                <div class="card-body-inner">
+                  <p>Drawing on my earlier work on multi-agent systems at Bosch, I developed Vivaldi at Snowflake to investigate performance regressions. I’m now exploring how that approach can be generalized across production codebases and different kinds of operational issues.</p>
+                  <p>Vivaldi combines predefined investigative workflows with the flexibility to pursue multiple lines of inquiry in parallel as evidence emerges. Every claim is accompanied by the evidence behind it. This allows engineers to scrutinize the reasoning efficiently and make steering decisions, keeping humans in the loop.</p>
+                </div>
+              </div>
+            </article>
+            <article class="card">
+              <span class="wire" aria-hidden="true"></span>
+              <span class="lamp" aria-hidden="true"></span>
+              <h4>
+                <button class="card-head" type="button" aria-expanded="false" aria-controls="artikulation">
+                  <span class="card-title">Artikulation</span>
+                  <span class="card-toggle" aria-hidden="true"></span>
+                  <span class="card-summary">Generating expressive musical performances from sheet music through natural language.</span>
+                </button>
+              </h4>
+              <div class="card-body" id="artikulation">
+                <div class="card-body-inner">
+                  <p>“Bring out the inner voice in the second phrase” is a perfectly ordinary instruction in a piano lesson. What would it take for a language model to understand and execute it?</p>
+                  <p>Artikulation explores representations of musical performance that coding agents can interpret and manipulate. By grounding natural language instructions in specific passages of a score and translating them into changes in musical elements, the project aims to make generated performances both interpretable and steerable down to the most atomic units.</p>
+                </div>
+              </div>
+            </article>
+            <article class="card">
+              <span class="wire" aria-hidden="true"></span>
+              <span class="lamp" aria-hidden="true"></span>
+              <h4>
+                <button class="card-head" type="button" aria-expanded="false" aria-controls="ricercar">
+                  <span class="card-title">Ricercar</span>
+                  <span class="card-toggle" aria-hidden="true"></span>
+                  <span class="card-summary">Automating the exploration of research strategies themselves.</span>
+                </button>
+              </h4>
+              <div class="card-body" id="ricercar">
+                <div class="card-body-inner">
+                  <p>Today’s automated research systems can formulate hypotheses, conduct experiments, and iteratively improve upon their findings. However, the strategies governing how they explore a research problem are often embedded in their individual implementations, making it difficult to systematically compare and improve the methodologies themselves.</p>
+                  <p>Ricercar introduces a higher level of abstraction where researchers can declaratively specify how an investigation should unfold, from exploring competing hypotheses to backtracking and refining promising directions. Autonomous agents then carry out the investigation within those constraints, allowing the research methodology itself to become an object of experimentation and recursive improvement.</p>
+                </div>
+              </div>
+            </article>
+          </div>
+          <div class="spine" aria-hidden="true">
+            <div class="rail rail-project"></div>
+            <div class="rail rail-tool"></div>
+            <svg class="gears" viewBox="0 0 72 44" width="72" height="44">
+              <g class="gear" data-gear="project"><path d="M20.00 8.50L22.32 3.65L25.72 4.41L25.75 9.78L27.94 11.08L32.66 8.51L34.97 11.13L31.83 15.50L32.84 17.83L38.17 18.53L38.50 22.00L33.39 23.69L32.84 26.17L36.74 29.88L34.97 32.87L29.84 31.24L27.94 32.92L28.91 38.21L25.72 39.59L22.53 35.26L20.00 35.50L17.68 40.35L14.28 39.59L14.25 34.22L12.06 32.92L7.34 35.49L5.03 32.87L8.17 28.50L7.16 26.17L1.83 25.47L1.50 22.00L6.61 20.31L7.16 17.83L3.26 14.12L5.03 11.13L10.16 12.76L12.06 11.08L11.09 5.79L14.28 4.41L17.47 8.74Z"/><circle cx="20" cy="22" r="10" class="gear-ring"/><line x1="20.00" y1="12.00" x2="20.00" y2="32.00" class="gear-spoke"/><line x1="11.34" y1="17.00" x2="28.66" y2="27.00" class="gear-spoke"/><line x1="11.34" y1="27.00" x2="28.66" y2="17.00" class="gear-spoke"/><circle cx="20" cy="22" r="4.5" class="gear-lamp"/></g>
+              <g class="gear" data-gear="tool"><path d="M52.00 8.50L54.32 3.65L57.72 4.41L57.75 9.78L59.94 11.08L64.66 8.51L66.97 11.13L63.83 15.50L64.84 17.83L70.17 18.53L70.50 22.00L65.39 23.69L64.84 26.17L68.74 29.88L66.97 32.87L61.84 31.24L59.94 32.92L60.91 38.21L57.72 39.59L54.53 35.26L52.00 35.50L49.68 40.35L46.28 39.59L46.25 34.22L44.06 32.92L39.34 35.49L37.03 32.87L40.17 28.50L39.16 26.17L33.83 25.47L33.50 22.00L38.61 20.31L39.16 17.83L35.26 14.12L37.03 11.13L42.16 12.76L44.06 11.08L43.09 5.79L46.28 4.41L49.47 8.74Z"/><circle cx="52" cy="22" r="10" class="gear-ring"/><line x1="52.00" y1="12.00" x2="52.00" y2="32.00" class="gear-spoke"/><line x1="43.34" y1="17.00" x2="60.66" y2="27.00" class="gear-spoke"/><line x1="43.34" y1="27.00" x2="60.66" y2="17.00" class="gear-spoke"/><circle cx="52" cy="22" r="4.5" class="gear-lamp"/></g>
+            </svg>
+          </div>
+          <div class="col col-tool" data-side="tool">
+            <h3 class="col-title">Tools</h3>
+            <article class="card">
+              <span class="wire" aria-hidden="true"></span>
+              <span class="lamp" aria-hidden="true"></span>
+              <h4>
+                <button class="card-head" type="button" aria-expanded="false" aria-controls="armstrong">
+                  <span class="card-title">Armstrong</span>
+                  <span class="card-toggle" aria-hidden="true"></span>
+                  <span class="card-summary">An app for managing parallel Claude Code sessions, customizing their tools, and turning spoken thoughts into prompts.</span>
+                </button>
+              </h4>
+              <div class="card-body" id="armstrong">
+                <div class="card-body-inner">
+                  <p>I’ve always found running Claude Code in PowerShell a little cumbersome. Between navigating to the right directory, keeping track of which session is doing what, and managing all the plugins and skills, things get particularly messy when I’m working on several things in parallel.</p>
+                  <p>So I built Armstrong, an app that lets me jump straight into my projects, organize and manage Claude Code sessions, and browse and select the plugins, MCP servers, and skills I need for each session. One of my favorite features is Recite mode, which lets me think out loud and ramble as much as I want while Armstrong organizes my thoughts into a coherent prompt.</p>
+                </div>
+              </div>
+            </article>
+            <article class="card">
+              <span class="wire" aria-hidden="true"></span>
+              <span class="lamp" aria-hidden="true"></span>
+              <h4>
+                <button class="card-head" type="button" aria-expanded="false" aria-controls="prelude">
+                  <span class="card-title">Prelude</span>
+                  <span class="card-toggle" aria-hidden="true"></span>
+                  <span class="card-summary">A Claude plugin that turns annotated interface sketches into prototypes.</span>
+                </button>
+              </h4>
+              <div class="card-body" id="prelude">
+                <div class="card-body-inner">
+                  <p>I’d often get halfway through describing a user interface to Claude and think, I could’ve drawn this by now.</p>
+                  <p>Prelude is a Claude plugin that lets me sketch a screen, attach instructions to individual parts of it, and have Claude build a React prototype from the drawing. Now I can simply draw where a button goes and tell Claude what happens when I click it.</p>
+                </div>
+              </div>
+            </article>
+            <article class="card">
+              <span class="wire" aria-hidden="true"></span>
+              <span class="lamp" aria-hidden="true"></span>
+              <h4>
+                <button class="card-head" type="button" aria-expanded="false" aria-controls="estampes">
+                  <span class="card-title">Estampes</span>
+                  <span class="card-toggle" aria-hidden="true"></span>
+                  <span class="card-summary">A Claude plugin that renders rich content in a temporary browser tab when the terminal falls short.</span>
+                </button>
+              </h4>
+              <div class="card-body" id="estampes">
+                <div class="card-body-inner">
+                  <p>Sometimes Claude Code gives me a perfectly good explanation, except I have to render half the LaTeX in my head. Diagrams and charts in a terminal can be equally challenging to read.</p>
+                  <p>Estampes is a Claude plugin that opens a temporary, read-only browser page alongside Claude’s response, where it can render equations, diagrams, charts, mockups, and anything else that could use a little more screen real estate. Once I’m done reading, I simply close the tab.</p>
+                </div>
+              </div>
+            </article>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view plain" id="publications">
+        <h1>Publications</h1>
+        <ul class="pubs">
+          <li>
+            <span class="pub-year">2025</span>
+            <div>
+              <h2 class="pub-title">AutoSchA: Automatic Hierarchical Music Representations via Multi-Relational Node Isolation.</h2>
+              <p class="pub-authors">Ni-Hahn, S., Zhu, R., <strong>Yin, J.</strong>, Jiang, Y., Rudin, C., &amp; Mak, S.</p>
+              <p class="pub-venue">Accepted in AAAI Poster</p>
+            </div>
+          </li>
+          <li>
+            <span class="pub-year">2024</span>
+            <div>
+              <h2 class="pub-title">SentHYMNent: An Interpretable and Sentiment-Driven Model for Algorithmic Melody Harmonization.</h2>
+              <p class="pub-authors">Hahn, S., <strong>Yin, J.</strong>, Zhu, R., Xu, W., Jiang, Y., Mak, S., &amp; Rudin, C.</p>
+              <p class="pub-venue">Accepted in 30th SIGKDD Conference on Knowledge Discovery and Data Mining - Applied Data Science Track</p>
+            </div>
+          </li>
+          <li>
+            <span class="pub-year">2024</span>
+            <div>
+              <h2 class="pub-title">A New Dataset, Notation Software, and Representation for Computational Schenkerian Analysis.</h2>
+              <p class="pub-authors">Hahn, S., Xu, W., <strong>Yin, J.</strong>, Zhu, R., Jiang, Y., Mak, S., &amp; Rudin, C.</p>
+              <p class="pub-venue">Accepted in ISMIR (International Society for Music Information Retrieval) 2024</p>
+            </div>
+          </li>
+          <li>
+            <span class="pub-year">2023</span>
+            <div>
+              <h2 class="pub-title">New Orleans: An Adventure in Music.</h2>
+              <p class="pub-authors">Hahn, S., Zhu, R., <strong>Yin, J.</strong>, Jiang, Y., Mak, S., &amp; Rudin, C.</p>
+              <p class="pub-venue">Accepted in NeurIPS Creative AI Track.</p>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <section class="view plain" id="more">
+        <h1>More about me</h1>
+        <div class="more-grid">
+          <article class="more-card more-music">
+            <h2>Classical Musician</h2>
+            <p>I’m a classically trained pianist and started at the age of 7 (maybe 6). Below is a photo of me performing a Beethoven concerto with the Fayetteville Symphony in Feb. 2023 in North Carolina.</p>
+            <img src="images/performance.jpg" width="1140" height="298" loading="lazy" alt="Jerry on stage beside a grand piano, arms open to the audience, with the orchestra seated behind">
+          </article>
+          <article class="more-card more-painting">
+            <div>
+              <h2>Painting</h2>
+              <p>I also painted when I was young. One of my paintings, a peacock, was auctioned, and I donated the money to the relief effort for the 2008 Sichuan earthquake. I wish I still had it.</p>
+            </div>
+            <img src="images/painting.jpg" width="800" height="1602" loading="lazy" alt="A child’s painting of a white and purple peacock with a tall green and blue tail">
+          </article>
+          <article class="more-card">
+            <h2>Other hobbies</h2>
+            <p>So many other things interest me. Most recently, aviation and cooking. Below is a link to an Air Traffic Control simulation game I built where you can try acting as a controller (try the voice mode)!</p>
+            <a class="game-link" href="https://huggingface.co/spaces/JerryYin14/ATC-SIM" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12 19 6"/><circle cx="16" cy="9" r="1.2" class="blip"/></svg>
+              Air Traffic Control simulation
+              <span aria-hidden="true">→</span>
+            </a>
+          </article>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</body>
+</html>

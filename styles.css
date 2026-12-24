@@ -74,6 +74,9 @@ button { font: inherit; color: inherit; }
   pointer-events: none;
 }
 
+/* a link straight to a page opens at the very top, not with its title under the bar */
+.view { scroll-margin-top: 200px; }
+
 /* ---------- intro ---------- */
 .intro {
   display: grid;
@@ -219,14 +222,15 @@ button { font: inherit; color: inherit; }
 .pub-authors { font-size: 15px; margin: 4px 0 2px; color: var(--ink-soft); }
 .pub-authors strong { color: var(--ink); }
 .pub-venue { margin: 0; font-size: 14.5px; font-style: italic; color: var(--blue); }
-.more-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
-.more-card { border: 1.5px solid var(--ink); border-radius: 3px; padding: 18px; background: var(--paper); }
+.more-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.more-card { border: 1.5px solid var(--ink); border-radius: 3px; padding: 18px; background: var(--paper); display: flex; flex-direction: column; }
 .more-card h2 { margin: 0 0 8px; font-size: 21px; }
-.more-card p { margin: 0 0 14px; font-size: 16px; line-height: 1.6; max-width: 72ch; }
+.more-card p { margin: 0 0 14px; font-size: 16px; line-height: 1.6; }
 .more-card img { display: block; width: 100%; height: auto; border: 1.5px solid var(--ink); border-radius: 3px; }
 .more-music { grid-column: 1 / -1; }
-.more-painting { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 220px); gap: 18px; }
+.more-painting { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 170px); gap: 18px; }
 .game-link {
+  margin-top: auto;
   display: flex; align-items: center; gap: 10px;
   padding: 12px 14px;
   border: 1.5px solid var(--ink); border-radius: 3px;

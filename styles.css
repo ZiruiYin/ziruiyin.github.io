@@ -160,6 +160,26 @@ button { font: inherit; color: inherit; }
 }
 .card-body p { margin: 0 12px 10px; font-size: 15px; line-height: 1.6; }
 
+/* the arrow beside the plus: same circle, straight to GitHub */
+.card-link {
+  position: absolute; top: 10px; right: 44px;
+  width: 22px; height: 22px; display: grid; place-items: center;
+  border: 1.5px solid var(--ink); border-radius: 50%;
+  color: var(--ink); transition: background 0.15s, color 0.15s;
+}
+.card-link::after { content: ""; position: absolute; inset: -6px; } /* easier to hit with a finger */
+.card-link svg { width: 11px; height: 11px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.card-link:hover { background: var(--brass); color: var(--paper); }
+
+.try-link {
+  display: block; width: fit-content; margin: 2px 12px 16px; padding: 8px 16px;
+  border: 1.5px solid var(--ink); border-radius: 3px;
+  background: var(--ink); color: var(--paper);
+  font-size: 15px; text-decoration: none;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.try-link:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--brass); }
+
 /* ---------- gear spine ---------- */
 .spine { position: relative; display: flex; justify-content: center; }
 /* each side has its own rail running down from its own gear, so the columns stay independent */

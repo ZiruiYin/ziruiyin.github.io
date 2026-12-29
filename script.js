@@ -17,8 +17,10 @@ window.addEventListener('hashchange', () => {
 });
 showView();
 
-// Work: opening a card closes the other one on its side, lights its lamp, wire, rail and gear,
-// and turns the gears. Projects turn them one way and tools the other.
+// Work: opening a card closes any other one, lights its lamp, wire, rail and gear, and slides the
+// gears toward the other side to give it room. Projects turn the gears one way and tools the other.
+const bench = document.querySelector('.bench-grid');
+const cards = [...bench.querySelectorAll('.card')];
 const gears = { project: document.querySelector('[data-gear="project"]'), tool: document.querySelector('[data-gear="tool"]') };
 let kicks = 0;
 
@@ -28,24 +30,60 @@ function turnGears() {
   gears.tool.style.transform = `rotate(${18 - angle}deg)`; // half a tooth over, so they mesh
 }
 
-for (const column of document.querySelectorAll('.col')) {
-  const side = column.dataset.side;
-  const cards = [...column.querySelectorAll('.card')];
-  column.addEventListener('click', (event) => {
-    const head = event.target.closest('.card-head');
-    if (!head) return;
-    const clicked = head.closest('.card');
-    const opening = !clicked.classList.contains('is-open');
-    for (const card of cards) {
-      const open = opening && card === clicked;
-      card.classList.toggle('is-open', open);
-      card.querySelector('.card-head').setAttribute('aria-expanded', open);
-    }
-    document.querySelector('.rail-' + side).classList.toggle('is-lit', opening);
-    gears[side].classList.toggle('is-lit', opening);
-    kicks += side === 'project' ? 1 : -1;
-    turnGears();
-  });
+// While cards above it open and close, the clicked one stays where it is on the screen.
+let following = 0;
+function keepInPlace(head) {
+  const top = head.getBoundingClientRect().top;
+  const end = performance.now() + 550;
+  cancelAnimationFrame(following);
+  const follow = () => {
+    const drift = head.getBoundingClientRect().top - top;
+    if (Math.abs(drift) >= 1) window.scrollBy(0, drift);
+    if (performance.now() < end) following = requestAnimationFrame(follow);
+  };
+  following = requestAnimationFrame(follow);
 }
+for (const type of ['wheel', 'touchstart', 'keydown']) {
+  window.addEventListener(type, () => cancelAnimationFrame(following), { passive: true });
+}
+
+bench.addEventListener('click', (event) => {
+  const head = event.target.closest('.card-head');
+  if (!head) return;
+  const clicked = head.closest('.card');
+  const side = clicked.closest('.col').dataset.side;
+  const opening = !clicked.classList.contains('is-open');
+  keepInPlace(head);
+  for (const card of cards) {
+    const open = opening && card === clicked;
+    card.classList.toggle('is-open', open);
+    card.querySelector('.card-head').setAttribute('aria-expanded', open);
+  }
+  if (opening) bench.dataset.open = side;
+  else delete bench.dataset.open;
+  for (const name of ['project', 'tool']) {
+    const lit = opening && name === side;
+    document.querySelector('.rail-' + name).classList.toggle('is-lit', lit);
+    gears[name].classList.toggle('is-lit', lit);
+  }
+  kicks += side === 'project' ? 1 : -1;
+  turnGears();
+});
 window.addEventListener('scroll', turnGears, { passive: true });
 turnGears();
+
+// Demos: a still picture until it is in view, then the GIF from its first step. Out of view, it stops.
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const watcher = new IntersectionObserver((entries) => {
+    for (const { target: img, intersectionRatio: shown } of entries) {
+      const playing = img.getAttribute('src') === img.dataset.gif;
+      if (shown >= 0.5 && !playing) {
+        img.dataset.still = img.getAttribute('src');
+        img.src = img.dataset.gif;
+      } else if (shown === 0 && playing) {
+        img.src = img.dataset.still;
+      }
+    }
+  }, { threshold: [0, 0.5] });
+  for (const img of document.querySelectorAll('.demo img')) watcher.observe(img);
+}
